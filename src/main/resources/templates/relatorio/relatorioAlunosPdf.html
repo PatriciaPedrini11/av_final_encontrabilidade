@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Relatório de Alunos</title>
+    <style>
+        @page { size: A4; margin: 22mm 16mm; }
+        body { font-family: Arial, sans-serif; color: #101f35; font-size: 12px; }
+        h1 { color: #183153; font-size: 24px; margin: 0 0 6px; }
+        .subtitulo { color: #64748b; margin: 0 0 24px; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #183153; color: #ffffff; text-align: left; padding: 10px; }
+        td { padding: 10px; border-bottom: 1px solid #dbe2ea; }
+        tbody tr:nth-child(even) { background: #f4f6f8; }
+        .vazio { text-align: center; color: #64748b; padding: 24px; }
+        .rodape { margin-top: 22px; color: #64748b; font-size: 10px; text-align: right; }
+    </style>
+</head>
+<body>
+
+    <h1>Relatório de Alunos</h1>
+    <p class="subtitulo">Dados cadastrais dos alunos registrados no NovoSiga</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>CPF</th>
+                <th>Telefone</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:if="${#lists.isEmpty(alunos)}">
+                <td colspan="3" class="vazio">Nenhum aluno encontrado.</td>
+            </tr>
+            <tr th:each="aluno : ${alunos}">
+                <td th:text="${aluno.nomeAluno}">Nome</td>
+                <td th:text="${aluno.cpfAluno}">CPF</td>
+                <td th:text="${aluno.telefoneAluno}">Telefone</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p class="rodape">NovoSiga — Relatório acadêmico</p>
+</body>
+</html>
+

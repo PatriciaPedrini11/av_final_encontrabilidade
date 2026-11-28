@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro de Usuários | NovoSiga</title>
+
+    <style>
+        :root {
+            --azul: #183153;
+            --azul-escuro: #101f35;
+            --azul-hover: #284a73;
+            --vermelho: #bc3444;
+            --cinza: #64748b;
+            --cinza-claro: #f2f4f7;
+            --branco: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--cinza-claro);
+            color: var(--azul-escuro);
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        /*CABEÇALHO INSTITUCIONAL*/
+        .cabecalho {
+            background: var(--azul);
+            padding: 20px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px solid var(--vermelho);
+        }
+
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .marca-icone {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            background: var(--azul-hover);
+            color: var(--branco);
+            border-radius: 9px;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .marca strong {
+            display: block;
+            font-size: 23px;
+            font-weight: 700;
+            color: var(--branco);
+        }
+
+        .marca small {
+            display: block;
+            margin-top: 3px;
+            font-size: 11px;
+            color: var(--branco);
+        }
+
+        .cabecalho-info {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--branco);
+        }
+
+        /*CONTEÚDO PRINCIPAL*/
+
+        .conteudo-principal {
+            width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 55px 20px;
+        }
+
+        .titulo-pagina {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .titulo-pagina h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--azul);
+            margin: 0 0 12px;
+        }
+
+        .titulo-pagina p {
+            color: var(--cinza);
+            font-size: 15px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /*PAINEL DE CADASTRO*/
+
+        .painel-cadastro {
+            width: 100%;
+            max-width: 650px;
+            background: var(--branco);
+            padding: 42px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            box-shadow:
+                    0 18px 50px rgba(16, 31, 53, 0.09);
+        }
+
+        .painel-topo {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: var(--vermelho);
+            margin-bottom: 23px;
+        }
+
+        .indicador {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--vermelho);
+        }
+
+        .painel-cadastro h2 {
+            font-size: 25px;
+            font-weight: 700;
+            color: var(--azul);
+            margin: 0 0 10px;
+        }
+
+        .painel-descricao {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--cinza);
+            margin: 0 0 28px;
+        }
+
+        /*FORMULÁRIO*/
+        .formulario-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 21px;
+        }
+
+        .grupo-campo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .grupo-campo label {
+            margin-bottom: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--azul);
+        }
+
+        .grupo-campo input {
+            width: 100%;
+            height: 48px;
+            padding: 0 15px;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--azul-escuro);
+            background: var(--branco);
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            outline: none;
+            transition:
+                    border-color 0.2s ease,
+                    box-shadow 0.2s ease;
+        }
+
+        .grupo-campo input::placeholder {
+            color: #94a3b8;
+        }
+
+        .grupo-campo input:focus {
+            border-color: var(--azul);
+            box-shadow:
+                    0 0 0 3px rgba(24, 49, 83, 0.10);
+        }
+
+        /*BOTÃO SALVAR*/
+
+        .area-botoes {
+            margin-top: 30px;
+        }
+
+        .botao-salvar {
+            width: 100%;
+            min-height: 49px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 19px;
+            background: var(--azul);
+            background-image: none;
+            color: var(--branco);
+            border: 1px solid var(--azul);
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            transition:
+                    background-color 0.2s ease,
+                    border-color 0.2s ease;
+        }
+
+        .botao-salvar:hover {
+            background: var(--azul-hover);
+            border-color: var(--azul-hover);
+        }
+
+        .botao-salvar:focus-visible {
+            outline: 3px solid var(--vermelho);
+            outline-offset: 3px;
+        }
+
+        /*NOTA INSTITUCIONAL*/
+
+        .nota-cadastro {
+            margin: 24px 0 0;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /*RODAPÉ*/
+        .rodape {
+            padding: 20px 7%;
+            background: var(--branco);
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            color: #7b8798;
+            font-size: 12px;
+        }
+
+        /*RESPONSIVIDADE*/
+        @media (max-width: 650px) {
+            .cabecalho {
+                padding: 17px 5%;
+            }
+
+            .cabecalho-info {
+                display: none;
+            }
+
+            .conteudo-principal {
+                padding: 40px 18px;
+            }
+
+            .titulo-pagina h1 {
+                font-size: 27px;
+            }
+
+            .titulo-pagina p {
+                font-size: 14px;
+            }
+
+            .painel-cadastro {
+                padding: 30px 24px;
+            }
+
+            .painel-cadastro h2 {
+                font-size: 22px;
+            }
+
+            .formulario-grid {
+                grid-template-columns: 1fr;
+                gap: 19px;
+            }
+
+            .rodape {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+<script th:src="@{/js/findability.js}" defer></script>
+</head>
+
+<body>
+
+<!-- CABEÇALHO INSTITUCIONAL -->
+<header class="cabecalho">
+    <div class="marca">
+        <span class="marca-icone">N</span>
+        <div>
+            <strong>NovoSiga</strong>
+            <small>Sistema de Gestão Acadêmica</small>
+        </div>
+    </div>
+
+    <span class="cabecalho-info">
+            Portal Institucional
+        </span>
+</header>
+
+<!-- CONTEÚDO PRINCIPAL -->
+
+<main class="conteudo-principal">
+    <section class="titulo-pagina">
+        <h1>Cadastro de Usuários</h1>
+        <p>
+            Preencha as informações abaixo para
+            realizar seu cadastro na plataforma.
+        </p>
+    </section>
+
+    <!-- PAINEL DE CADASTRO -->
+    <section class="painel-cadastro">
+        <div class="painel-topo">
+            <span class="indicador"></span>
+            REGISTRO ACADÊMICO
+        </div>
+        <h2>Crie sua conta</h2>
+        <p class="painel-descricao">
+            Informe seus dados pessoais e defina
+            suas credenciais para acessar o NovoSiga.
+        </p>
+
+        <!-- FORMULÁRIO ORIGINAL PRESERVADO -->
+        <form th:action="@{/usuarios/salvar}"
+              method="POST"
+              th:object="${usuario}">
+            <input type="hidden"
+                   th:field="*{idUsuario}">
+
+            <div class="formulario-grid">
+                <!-- NOME -->
+                <div class="grupo-campo">
+                    <label for="nomeUsuario">
+                        Nome completo
+                    </label>
+                    <input
+                            type="text"
+                            th:field="*{nomeUsuario}"
+                            placeholder="Digite seu nome completo"
+                            autocomplete="name"
+                    >
+                </div>
+
+
+                <!-- CPF -->
+                <div class="grupo-campo">
+                    <label for="cpfUsuario">
+                        CPF
+                    </label>
+                    <input
+                            type="text"
+                            th:field="*{cpfUsuario}"
+                            placeholder="000.000.000-00"
+                            inputmode="numeric"
+                            maxlength="14"
+                            oninput="mascaraCPF(this)"
+                    >
+                </div>
+
+                <!-- LOGIN -->
+                <div class="grupo-campo">
+                    <label for="loginUsuario">
+                        Usuário de acesso
+                    </label>
+                    <input
+                            type="text"
+                            th:field="*{loginUsuario}"
+                            placeholder="Defina seu usuário"
+                            autocomplete="username"
+                    >
+                </div>
+
+                <!-- SENHA -->
+                <div class="grupo-campo">
+                    <label for="senhaUsuario">
+                        Senha
+                    </label>
+                    <input
+                            type="password"
+                            th:field="*{senhaUsuario}"
+                            placeholder="Defina sua senha"
+                            autocomplete="new-password"
+                    >
+                </div>
+            </div>
+
+            <!-- BOTÃO SALVAR -->
+            <div class="area-botoes">
+                <button type="submit"
+                        class="botao-salvar">
+                    Salvar Cadastro
+                </button>
+            </div>
+        </form>
+
+        <p class="nota-cadastro">
+            Seus dados serão utilizados para
+            identificação e acesso à plataforma acadêmica.
+        </p>
+    </section>
+</main>
+
+<!-- RODAPÉ -->
+<footer class="rodape">
+        <span>
+            © 2026 NovoSiga. Todos os direitos reservados.
+        </span>
+    <span>
+            Gestão acadêmica com eficiência e inovação.
+        </span>
+</footer>
+
+
+<script>
+    function mascaraCPF(campo) {
+        let cpf = campo.value.replace(/\D/g, "");
+        cpf = cpf.substring(0, 11);
+        cpf = cpf.replace(/(\d{3})(\d)/, "$1.$2");
+        cpf = cpf.replace(/(\d{3})(\d)/, "$1.$2");
+        cpf = cpf.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+        campo.value = cpf;
+    }
+</script>
+
+</body>
+</html>

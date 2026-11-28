@@ -1,0 +1,620 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Formulário de Produtos | NovoSiga</title>
+
+    <style>
+        :root {
+            --azul: #183153;
+            --azul-escuro: #101f35;
+            --azul-hover: #284a73;
+            --vermelho: #bc3444;
+            --cinza: #64748b;
+            --fundo: #f2f4f7;
+            --branco: #ffffff;
+            --borda: #e2e8f0;
+        }
+
+        /* Estilos gerais */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--fundo);
+            color: var(--azul-escuro);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Cabeçalho */
+
+        .cabecalho {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 7%;
+            background: var(--azul);
+            border-bottom: 3px solid var(--vermelho);
+        }
+
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .marca-icone {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--azul-hover);
+            color: var(--branco);
+            border-radius: 8px;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .marca strong {
+            display: block;
+            color: var(--branco);
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .marca small {
+            display: block;
+            margin-top: 3px;
+            color: #d5dfeb;
+            font-size: 11px;
+        }
+
+        .cabecalho-info {
+            color: #e2e8f0;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Conteúdo principal */
+
+        .conteudo-principal {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 45px 22px 65px;
+            flex: 1;
+        }
+
+        /* Título */
+
+        .titulo-pagina {
+            margin-bottom: 28px;
+        }
+
+        .etiqueta {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 15px;
+            color: var(--vermelho);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+        }
+
+        .indicador {
+            width: 8px;
+            height: 8px;
+            background: var(--vermelho);
+            border-radius: 50%;
+        }
+
+        .titulo-pagina h1 {
+            margin-bottom: 10px;
+            color: var(--azul);
+            font-size: 31px;
+            font-weight: 700;
+        }
+
+        .titulo-pagina p {
+            color: var(--cinza);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Card do formulário */
+
+        .form-card {
+            width: 100%;
+            padding: 38px;
+            background: var(--branco);
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+            box-shadow: 0 8px 28px rgba(16, 31, 53, 0.05);
+        }
+
+        /* Seções */
+
+        .form-section {
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            margin-bottom: 23px;
+            padding-bottom: 13px;
+            border-bottom: 1px solid var(--borda);
+            color: var(--azul);
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        /* Campos */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 21px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            margin-bottom: 9px;
+            color: var(--azul);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="number"] {
+            width: 100%;
+            height: 48px;
+            padding: 0 15px;
+            background: var(--branco);
+            color: var(--azul-escuro);
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s ease,
+            box-shadow 0.2s ease;
+        }
+
+        .form-group input::placeholder {
+            color: #94a3b8;
+        }
+
+        .form-group input:focus {
+            border-color: var(--azul);
+            box-shadow: 0 0 0 3px rgba(24, 49, 83, 0.10);
+        }
+
+        /* Valor do produto */
+
+        .input-money {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .input-money input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .money-unit {
+            color: var(--cinza);
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* Imagem do produto */
+
+        .photo-box {
+            padding: 22px;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 9px;
+        }
+
+        .photo-label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--azul);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .photo-description {
+            display: block;
+            margin-bottom: 16px;
+            color: var(--cinza);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .photo-input {
+            display: block;
+            width: 100%;
+            padding: 11px;
+            background: var(--branco);
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            color: #475569;
+            font-family: inherit;
+            font-size: 13px;
+        }
+
+        .photo-input::file-selector-button {
+            margin-right: 14px;
+            padding: 9px 14px;
+            background: #edf2f8;
+            color: var(--azul);
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .photo-input::file-selector-button:hover {
+            background: #dfe8f3;
+        }
+
+        .photo-input:focus-visible {
+            outline: 3px solid var(--vermelho);
+            outline-offset: 3px;
+        }
+
+        /* Botões */
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 34px;
+            padding-top: 25px;
+            border-top: 1px solid var(--borda);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 12px 24px;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.2s ease,
+            border-color 0.2s ease;
+        }
+
+        .btn-back {
+            background: var(--branco);
+            color: var(--azul);
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-back:hover {
+            background: #edf2f8;
+            border-color: #b8c5d6;
+        }
+
+        .btn-save {
+            background: var(--azul);
+            color: var(--branco);
+            border: 1px solid var(--azul);
+        }
+
+        .btn-save:hover {
+            background: var(--azul-hover);
+            border-color: var(--azul-hover);
+        }
+
+        .btn:focus-visible {
+            outline: 3px solid var(--vermelho);
+            outline-offset: 3px;
+        }
+
+        /* Rodapé */
+
+        .rodape {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 20px 7%;
+            background: var(--branco);
+            border-top: 1px solid var(--borda);
+            color: #7b8798;
+            font-size: 12px;
+        }
+
+        /* Responsividade */
+
+        @media (max-width: 700px) {
+
+            .cabecalho {
+                padding: 17px 5%;
+            }
+
+            .cabecalho-info {
+                display: none;
+            }
+
+            .conteudo-principal {
+                padding: 35px 16px 50px;
+            }
+
+            .titulo-pagina h1 {
+                font-size: 26px;
+            }
+
+            .form-card {
+                padding: 26px 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .form-actions {
+                flex-direction: column-reverse;
+            }
+
+            .form-actions .btn {
+                width: 100%;
+            }
+
+            .rodape {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+<script th:src="@{/js/findability.js}" defer></script>
+</head>
+
+<body>
+
+<!-- Cabeçalho -->
+<header class="cabecalho">
+
+    <div class="marca">
+        <span class="marca-icone">N</span>
+
+        <div>
+            <strong>NovoSiga</strong>
+            <small>Sistema de Gestão Acadêmica</small>
+        </div>
+    </div>
+
+    <span class="cabecalho-info">
+            Portal Institucional
+        </span>
+
+</header>
+
+<!-- Conteúdo principal -->
+<main class="conteudo-principal">
+
+    <!-- Título -->
+    <section class="titulo-pagina">
+
+        <div class="etiqueta">
+            <span class="indicador"></span>
+            GESTÃO ACADÊMICA
+        </div>
+
+        <h1>Formulário de Produtos</h1>
+
+        <p>
+            Preencha as informações abaixo para
+            cadastrar ou atualizar os dados do produto.
+        </p>
+
+    </section>
+
+    <!-- Formulário -->
+    <section class="form-card">
+
+        <form
+                th:action="@{/produtos/salvar}"
+                method="post"
+                th:object="${produto}"
+                enctype="multipart/form-data">
+
+            <!-- ID -->
+            <input
+                    type="hidden"
+                    th:field="*{idProduto}">
+
+            <!-- Dados do produto -->
+            <section class="form-section">
+
+                <div class="section-title">
+                    Dados do produto
+                </div>
+
+                <div class="form-grid">
+
+                    <!-- Descrição -->
+                    <div class="form-group full">
+
+                        <label for="descricaoProduto">
+                            Descrição
+                        </label>
+
+                        <input
+                                type="text"
+                                id="descricaoProduto"
+                                th:field="*{descricaoProduto}"
+                                placeholder="Digite a descrição do produto">
+
+                    </div>
+
+                    <!-- Marca -->
+                    <div class="form-group">
+
+                        <label for="marcaProduto">
+                            Marca
+                        </label>
+
+                        <input
+                                type="text"
+                                id="marcaProduto"
+                                th:field="*{marcaProduto}"
+                                placeholder="Digite a marca do produto">
+
+                    </div>
+
+                    <!-- Modelo -->
+                    <div class="form-group">
+
+                        <label for="modeloProduto">
+                            Modelo
+                        </label>
+
+                        <input
+                                type="text"
+                                id="modeloProduto"
+                                th:field="*{modeloProduto}"
+                                placeholder="Digite o modelo do produto">
+
+                    </div>
+
+                    <!-- Valor -->
+                    <div class="form-group">
+
+                        <label for="valorProduto">
+                            Valor
+                        </label>
+
+                        <div class="input-money">
+
+                                <span class="money-unit">
+                                    R$
+                                </span>
+
+                            <input
+                                    type="number"
+                                    id="valorProduto"
+                                    th:field="*{valorProduto}"
+                                    placeholder="Ex.: 150.00"
+                                    step="0.01"
+                                    min="0">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Imagem do produto -->
+            <section class="form-section">
+
+                <div class="section-title">
+                    Imagem do produto
+                </div>
+
+                <div class="photo-box">
+
+                    <label for="imagem" class="photo-label">
+                        Selecionar imagem
+                    </label>
+
+                    <span class="photo-description">
+                            Escolha uma imagem do produto.
+                            Formatos recomendados: JPG, JPEG ou PNG.
+                            Tamanho máximo indicado: 2 MB.
+                        </span>
+
+                    <input
+                            type="file"
+                            id="imagem"
+                            name="imagem"
+                            accept="image/*"
+                            class="photo-input">
+
+                </div>
+
+            </section>
+
+            <!-- Botões -->
+            <div class="form-actions">
+
+                <a
+                        th:href="@{/produtos/listar}"
+                        href="/produtos/listar"
+                        class="btn btn-back">
+                    Voltar à listagem
+                </a>
+
+                <button
+                        type="submit"
+                        class="btn btn-save">
+                    Salvar Produto
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<!-- Rodapé -->
+<footer class="rodape">
+
+        <span>
+            © 2026 NovoSiga. Todos os direitos reservados.
+        </span>
+
+    <span>
+            Gestão acadêmica com eficiência e inovação.
+        </span>
+
+</footer>
+
+</body>
+</html>

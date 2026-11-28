@@ -1,0 +1,710 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Home | NovoSiga</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --azul: #183153;
+            --azul-escuro: #101f35;
+            --azul-hover: #284a73;
+            --vermelho: #bc3444;
+            --cinza: #64748b;
+            --cinza-claro: #f2f4f7;
+            --branco: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--cinza-claro);
+            color: var(--azul-escuro);
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        /*CABEÇALHO*/
+
+        .cabecalho {
+            background: var(--azul);
+            padding: 20px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px solid var(--vermelho);
+        }
+
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .marca-icone {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            background: var(--azul-hover);
+            color: var(--branco);
+            border-radius: 9px;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .marca strong {
+            display: block;
+            font-size: 23px;
+            font-weight: 700;
+            color: var(--branco);
+        }
+
+        .marca small {
+            display: block;
+            margin-top: 3px;
+            font-size: 11px;
+            color: var(--branco);
+        }
+
+        .cabecalho-info {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--branco);
+        }
+
+        /*CONTEÚDO PRINCIPAL*/
+
+        .conteudo-principal {
+            width: 100%;
+            max-width: 1160px;
+            margin: 0 auto;
+            flex: 1;
+            padding: 55px 25px 70px;
+        }
+
+        /*APRESENTAÇÃO*/
+
+        .apresentacao {
+            margin-bottom: 42px;
+        }
+
+        .etiqueta {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 18px;
+            color: var(--vermelho);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .indicador {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--vermelho);
+        }
+
+        .apresentacao h1 {
+            color: var(--azul);
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 15px;
+        }
+
+        .apresentacao h1 span {
+            color: var(--vermelho);
+        }
+
+        .apresentacao p {
+            max-width: 650px;
+            color: var(--cinza);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .linha-destaque {
+            width: 55px;
+            height: 3px;
+            margin-top: 25px;
+            background: var(--vermelho);
+            border-radius: 3px;
+        }
+
+        /*TÍTULO DOS MÓDULOS*/
+
+        .secao-titulo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 22px;
+        }
+
+        .secao-titulo h2 {
+            color: var(--azul);
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .secao-titulo p {
+            margin-top: 7px;
+            color: var(--cinza);
+            font-size: 13px;
+        }
+
+        .contador-modulos {
+            padding: 8px 13px;
+            color: var(--azul);
+            background: #e8edf4;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /*GRID DOS MÓDULOS*/
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        /*CARDS*/
+        .menu-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 19px;
+            min-height: 145px;
+            padding: 27px;
+            background: var(--branco);
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            box-shadow:
+                    0 5px 18px rgba(16, 31, 53, 0.045);
+            text-decoration: none;
+            color: inherit;
+            transition:
+                    border-color 0.2s ease,
+                    box-shadow 0.2s ease,
+                    transform 0.2s ease;
+        }
+
+        .menu-card:hover {
+            border-color: #aabbd0;
+            box-shadow:
+                    0 12px 30px rgba(16, 31, 53, 0.09);
+            transform: translateY(-3px);
+        }
+
+        .menu-card:focus-visible {
+            outline: 3px solid var(--vermelho);
+            outline-offset: 3px;
+        }
+
+        /*ÍCONES*/
+        .icone-card {
+            width: 56px;
+            height: 56px;
+            min-width: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #edf2f8;
+            color: var(--azul);
+            border-radius: 11px;
+            font-size: 22px;
+        }
+
+        /*CONTEÚDO DOS CARDS*/
+        .card-conteudo {
+            flex: 1;
+        }
+
+        .card-categoria {
+            display: block;
+            margin-bottom: 9px;
+            color: var(--vermelho);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+        }
+
+        .card-conteudo h3 {
+            margin-bottom: 9px;
+            color: var(--azul);
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .card-conteudo p {
+            color: var(--cinza);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /*RODAPÉ*/
+        .rodape {
+            padding: 20px 7%;
+            background: var(--branco);
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            color: #7b8798;
+            font-size: 12px;
+        }
+
+        /*RESPONSIVIDADE*/
+        @media (max-width: 850px) {
+
+            .conteudo-principal {
+                padding: 45px 22px 60px;
+            }
+
+            .apresentacao h1 {
+                font-size: 31px;
+            }
+
+            .menu-grid {
+                gap: 16px;
+            }
+
+            .menu-card {
+                padding: 21px;
+                gap: 14px;
+            }
+
+            .icone-card {
+                width: 48px;
+                height: 48px;
+                min-width: 48px;
+
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .cabecalho {
+                padding: 17px 5%;
+            }
+
+            .cabecalho-info {
+                display: none;
+            }
+
+            .conteudo-principal {
+                padding: 40px 18px 55px;
+            }
+
+            .apresentacao h1 {
+                font-size: 27px;
+            }
+
+            .apresentacao p {
+                font-size: 14px;
+            }
+
+            .secao-titulo {
+                align-items: flex-start;
+            }
+
+            .secao-titulo h2 {
+                font-size: 19px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-card {
+                min-height: auto;
+                padding: 22px;
+            }
+
+            .rodape {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 380px) {
+
+            .contador-modulos {
+                display: none;
+            }
+
+            .menu-card {
+                padding: 18px;
+            }
+
+            .card-conteudo h3 {
+                font-size: 16px;
+            }
+        }
+    </style>
+<script th:src="@{/js/findability.js}" defer></script>
+<script th:src="@{/js/module-search.js(v=2)}" defer></script>
+</head>
+
+<body>
+
+<!--CABEÇALHO INSTITUCIONAL-->
+
+<header class="cabecalho">
+
+    <div class="marca">
+
+        <span class="marca-icone">N</span>
+
+        <div>
+            <strong>NovoSiga</strong>
+            <small>Sistema de Gestão Acadêmica</small>
+        </div>
+
+    </div>
+
+    <span class="cabecalho-info" th:if="${nomeUsuarioLogado != null}">
+        <i class="fa-solid fa-circle-user" aria-hidden="true"></i>
+        Olá, <strong th:text="${nomeUsuarioLogado}">Usuário</strong>
+    </span>
+
+</header>
+
+<!--CONTEÚDO PRINCIPAL-->
+
+<main class="conteudo-principal">
+
+    <!-- APRESENTAÇÃO -->
+
+    <section class="apresentacao">
+
+        <div class="etiqueta">
+            <span class="indicador"></span>
+            Painel de Gestão Acadêmica
+        </div>
+
+        <h1>
+            Bem-vindo ao <span>NovoSiga.</span>
+        </h1>
+
+        <p>
+            Gerencie as informações acadêmicas de forma
+            simples, organizada e eficiente. Selecione
+            um dos módulos abaixo para acessar as
+            funcionalidades disponíveis no sistema.
+        </p>
+
+        <div class="linha-destaque"></div>
+
+    </section>
+
+    <!-- TÍTULO DOS MÓDULOS -->
+
+    <section class="secao-titulo">
+
+        <div>
+            <h2>Módulos do Sistema</h2>
+
+            <p>
+                Acesse as áreas de gerenciamento
+                da plataforma acadêmica.
+            </p>
+        </div>
+
+        <span class="contador-modulos">
+                09 módulos
+            </span>
+
+    </section>
+
+    <!--MENU DE NAVEGAÇÃO-->
+
+    <section class="menu-grid"
+             aria-label="Módulos do sistema">
+
+        <!-- ALUNOS -->
+
+        <a href="/alunos/listar"
+           class="menu-card">
+
+            <div class="icone-card">
+                <i class="fa-solid fa-user-graduate"
+                   aria-hidden="true"></i>
+            </div>
+
+            <div class="card-conteudo">
+
+                    <span class="card-categoria">
+                        Gestão Acadêmica
+                    </span>
+
+                <h3>Gerenciar Alunos</h3>
+
+                <p>
+                    Consulte, cadastre e gerencie
+                    os alunos registrados no sistema.
+                </p>
+
+            </div>
+
+        </a>
+
+        <!-- PROFESSORES -->
+
+        <a href="/professores/listar"
+           class="menu-card">
+
+            <div class="icone-card">
+                <i class="fa-solid fa-chalkboard-user"
+                   aria-hidden="true"></i>
+            </div>
+
+            <div class="card-conteudo">
+
+                    <span class="card-categoria">
+                        Gestão Acadêmica
+                    </span>
+
+                <h3>Gerenciar Professores</h3>
+
+                <p>
+                    Consulte e gerencie as informações
+                    dos professores cadastrados.
+                </p>
+
+            </div>
+
+        </a>
+
+        <!-- CURSOS -->
+
+        <a href="/cursos/listar"
+           class="menu-card">
+
+            <div class="icone-card">
+                <i class="fa-solid fa-book-open"
+                   aria-hidden="true"></i>
+            </div>
+
+            <div class="card-conteudo">
+
+                    <span class="card-categoria">
+                        Organização Acadêmica
+                    </span>
+
+                <h3>Gerenciar Cursos</h3>
+
+                <p>
+                    Consulte e gerencie os cursos
+                    disponíveis na instituição.
+                </p>
+
+            </div>
+
+        </a>
+
+        <!-- DISCIPLINAS -->
+
+        <a href="/disciplinas/listar"
+           class="menu-card">
+
+            <div class="icone-card">
+                <i class="fa-solid fa-book"
+                   aria-hidden="true"></i>
+            </div>
+
+            <div class="card-conteudo">
+
+                    <span class="card-categoria">
+                        Organização Acadêmica
+                    </span>
+
+                <h3>Gerenciar Disciplinas</h3>
+
+                <p>
+                    Cadastre, consulte e gerencie
+                    as disciplinas dos cursos.
+                </p>
+
+            </div>
+
+        </a>
+
+        <!-- PRODUTOS -->
+
+        <a href="/produtos/listar"
+           class="menu-card">
+
+            <div class="icone-card">
+                <i class="fa-solid fa-box"
+                   aria-hidden="true"></i>
+            </div>
+
+            <div class="card-conteudo">
+
+                    <span class="card-categoria">
+                        Gestão Administrativa
+                    </span>
+
+                <h3>Gerenciar Produtos</h3>
+
+                <p>
+                    Consulte, cadastre e gerencie
+                    os produtos registrados no sistema.
+                </p>
+
+            </div>
+
+        </a>
+
+        <!-- PEDIDOS -->
+
+        <a href="/pedidos/carrinho"
+           class="menu-card">
+
+            <div class="icone-card">
+                <i class="fa-solid fa-cart-shopping"
+                   aria-hidden="true"></i>
+            </div>
+
+            <div class="card-conteudo">
+
+                    <span class="card-categoria">
+                        Gestão Administrativa
+                    </span>
+
+                <h3>Carrinho de Compras</h3>
+
+                <p>
+                    Adicione produtos, ajuste quantidades
+                    e finalize uma nova compra.
+                </p>
+
+            </div>
+
+        </a>
+
+        <!-- ALUNOS POR CURSO -->
+
+        <a href="/alunos/alunos-por-curso"
+           class="menu-card">
+
+            <div class="icone-card">
+                <i class="fa-solid fa-chart-simple"
+                   aria-hidden="true"></i>
+            </div>
+
+            <div class="card-conteudo">
+
+                    <span class="card-categoria">
+                        Consultas Acadêmicas
+                    </span>
+
+                <h3>Alunos por Curso</h3>
+
+                <p>
+                    Visualize os alunos matriculados
+                    em cada curso da instituição.
+                </p>
+
+            </div>
+
+        </a>
+
+        <!-- RELATÓRIOS -->
+
+        <a href="/pedidos/listar"
+           class="menu-card">
+
+            <div class="icone-card">
+                <i class="fa-solid fa-receipt"
+                   aria-hidden="true"></i>
+            </div>
+
+            <div class="card-conteudo">
+
+                    <span class="card-categoria">
+                        Gestão Administrativa
+                    </span>
+
+                <h3>Pedidos Realizados</h3>
+
+                <p>
+                    Consulte e exclua os pedidos
+                    finalizados no sistema.
+                </p>
+
+            </div>
+
+        </a>
+
+        <!-- RELATÓRIOS -->
+
+        <a href="/relatorios/alunos"
+           class="menu-card">
+
+            <div class="icone-card">
+                <i class="fa-solid fa-file-lines"
+                   aria-hidden="true"></i>
+            </div>
+
+            <div class="card-conteudo">
+
+                    <span class="card-categoria">
+                        Relatórios Acadêmicos
+                    </span>
+
+                <h3>Relatórios de Alunos e Telefones</h3>
+
+                <p>
+                    Consulte os relatórios com informações
+                    dos alunos, CPF e telefones cadastrados.
+                </p>
+
+            </div>
+
+        </a>
+
+    </section>
+
+</main>
+
+<!--RODAPÉ INSTITUCIONAL-->
+
+<footer class="rodape">
+
+        <span>
+            © 2026 NovoSiga. Todos os direitos reservados.
+        </span>
+
+    <span>
+            Gestão acadêmica com eficiência e inovação.
+        </span>
+
+</footer>
+
+</body>
+</html>

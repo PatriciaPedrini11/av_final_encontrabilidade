@@ -1,0 +1,917 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Formulário de Alunos | NovoSiga</title>
+
+    <style>
+        :root {
+            --azul: #183153;
+            --azul-escuro: #101f35;
+            --azul-hover: #284a73;
+            --vermelho: #bc3444;
+            --cinza: #64748b;
+            --fundo: #f2f4f7;
+            --branco: #ffffff;
+            --borda: #e2e8f0;
+        }
+
+        /* Estilos gerais */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--fundo);
+            color: var(--azul-escuro);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Cabeçalho */
+
+        .cabecalho {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 20px 7%;
+
+            background: var(--azul);
+            border-bottom: 3px solid var(--vermelho);
+        }
+
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .marca-icone {
+            width: 44px;
+            height: 44px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: var(--azul-hover);
+            color: var(--branco);
+
+            border-radius: 8px;
+
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .marca strong {
+            display: block;
+
+            color: var(--branco);
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .marca small {
+            display: block;
+            margin-top: 3px;
+
+            color: #d5dfeb;
+            font-size: 11px;
+        }
+
+        .cabecalho-info {
+            color: #e2e8f0;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Conteúdo principal */
+
+        .conteudo-principal {
+            width: 100%;
+            max-width: 1000px;
+
+            margin: 0 auto;
+            padding: 45px 22px 65px;
+
+            flex: 1;
+        }
+
+        /* Título */
+
+        .titulo-pagina {
+            margin-bottom: 28px;
+        }
+
+        .etiqueta {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+
+            margin-bottom: 15px;
+
+            color: var(--vermelho);
+
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+        }
+
+        .indicador {
+            width: 8px;
+            height: 8px;
+
+            background: var(--vermelho);
+            border-radius: 50%;
+        }
+
+        .titulo-pagina h1 {
+            margin-bottom: 10px;
+
+            color: var(--azul);
+            font-size: 31px;
+            font-weight: 700;
+        }
+
+        .titulo-pagina p {
+            color: var(--cinza);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Card do formulário */
+
+        .form-card {
+            width: 100%;
+            padding: 38px;
+
+            background: var(--branco);
+
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+
+            box-shadow:
+                    0 8px 28px rgba(16, 31, 53, 0.05);
+        }
+
+        /* Seções */
+
+        .form-section {
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            margin-bottom: 23px;
+            padding-bottom: 13px;
+
+            border-bottom: 1px solid var(--borda);
+
+            color: var(--azul);
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        /* Campos */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 21px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            margin-bottom: 9px;
+
+            color: var(--azul);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .required {
+            color: var(--vermelho);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            height: 48px;
+            padding: 0 15px;
+
+            background: var(--branco);
+            color: var(--azul-escuro);
+
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+
+            font-family: inherit;
+            font-size: 14px;
+
+            outline: none;
+
+            transition:
+                    border-color 0.2s ease,
+                    box-shadow 0.2s ease;
+        }
+
+        .form-group input::placeholder {
+            color: #94a3b8;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--azul);
+
+            box-shadow:
+                    0 0 0 3px rgba(24, 49, 83, 0.10);
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        /* Upload de foto */
+
+        .photo-box {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+
+            padding: 23px;
+
+            background: #f8fafc;
+
+            border: 1px dashed #cbd5e1;
+            border-radius: 9px;
+        }
+
+        .photo-content {
+            flex: 1;
+        }
+
+        .photo-content strong {
+            display: block;
+            margin-bottom: 6px;
+
+            color: var(--azul);
+            font-size: 13px;
+        }
+
+        .photo-content small {
+            color: var(--cinza);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .file-upload {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .file-input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        .file-label {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            min-height: 42px;
+            padding: 10px 15px;
+
+            background: #edf2f8;
+            color: var(--azul);
+
+            border: 1px solid #d5dfeb;
+            border-radius: 7px;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .file-label:hover {
+            background: #dfe8f3;
+        }
+
+        .file-input:focus-visible + .file-label {
+            outline: 3px solid var(--vermelho);
+            outline-offset: 3px;
+        }
+
+        .file-name {
+            color: var(--cinza);
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        /* Botões */
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+
+            margin-top: 34px;
+            padding-top: 25px;
+
+            border-top: 1px solid var(--borda);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            min-height: 46px;
+            padding: 12px 24px;
+
+            border-radius: 7px;
+
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+
+            cursor: pointer;
+
+            transition:
+                    background-color 0.2s ease,
+                    border-color 0.2s ease;
+        }
+
+        .btn-back {
+            background: var(--branco);
+            color: var(--azul);
+
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-back:hover {
+            background: #edf2f8;
+            border-color: #b8c5d6;
+        }
+
+        .btn-save {
+            background: var(--azul);
+            color: var(--branco);
+
+            border: 1px solid var(--azul);
+        }
+
+        .btn-save:hover {
+            background: var(--azul-hover);
+            border-color: var(--azul-hover);
+        }
+
+        .btn:focus-visible {
+            outline: 3px solid var(--vermelho);
+            outline-offset: 3px;
+        }
+
+        /* Rodapé */
+
+        .rodape {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+
+            padding: 20px 7%;
+
+            background: var(--branco);
+            border-top: 1px solid var(--borda);
+
+            color: #7b8798;
+            font-size: 12px;
+        }
+
+        /* Responsividade */
+
+        @media (max-width: 700px) {
+
+            .cabecalho {
+                padding: 17px 5%;
+            }
+
+            .cabecalho-info {
+                display: none;
+            }
+
+            .conteudo-principal {
+                padding: 35px 16px 50px;
+            }
+
+            .titulo-pagina h1 {
+                font-size: 26px;
+            }
+
+            .form-card {
+                padding: 26px 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .photo-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .form-actions {
+                flex-direction: column-reverse;
+            }
+
+            .form-actions .btn {
+                width: 100%;
+            }
+
+            .rodape {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+<script th:src="@{/js/findability.js}" defer></script>
+</head>
+
+<body>
+
+<!-- Cabeçalho -->
+<header class="cabecalho">
+
+    <div class="marca">
+        <span class="marca-icone">N</span>
+
+        <div>
+            <strong>NovoSiga</strong>
+            <small>Sistema de Gestão Acadêmica</small>
+        </div>
+    </div>
+
+    <span class="cabecalho-info">
+            Portal Institucional
+        </span>
+
+</header>
+
+<!-- Conteúdo principal -->
+<main class="conteudo-principal">
+
+    <!-- Título -->
+    <section class="titulo-pagina">
+
+        <div class="etiqueta">
+            <span class="indicador"></span>
+            GESTÃO ACADÊMICA
+        </div>
+
+        <h1>Formulário de Alunos</h1>
+
+        <p>
+            Preencha as informações abaixo para
+            cadastrar ou atualizar os dados do aluno.
+        </p>
+
+    </section>
+
+    <!-- Formulário -->
+    <section class="form-card">
+
+        <form
+                id="formAluno"
+                th:action="@{/alunos/salvar}"
+                method="post"
+                th:object="${aluno}"
+                enctype="multipart/form-data">
+
+            <input
+                    type="hidden"
+                    th:field="*{idAluno}">
+
+            <!-- Dados pessoais -->
+            <section class="form-section">
+
+                <div class="section-title">
+                    Dados pessoais
+                </div>
+
+                <div class="form-grid">
+
+                    <!-- Nome -->
+                    <div class="form-group full">
+
+                        <label for="nomeAluno">
+                            Nome completo
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                                type="text"
+                                id="nomeAluno"
+                                th:field="*{nomeAluno}"
+                                placeholder="Digite o nome completo"
+                                required>
+
+                    </div>
+
+                    <!-- CPF -->
+                    <div class="form-group">
+
+                        <label for="cpfAluno">
+                            CPF
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                                type="text"
+                                id="cpfAluno"
+                                th:field="*{cpfAluno}"
+                                placeholder="000.000.000-00"
+                                maxlength="14"
+                                inputmode="numeric"
+                                autocomplete="off"
+                                required>
+
+                    </div>
+
+                    <!-- Telefone -->
+                    <div class="form-group">
+
+                        <label for="telefoneAluno">
+                            Telefone
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                                type="text"
+                                id="telefoneAluno"
+                                th:field="*{telefoneAluno}"
+                                placeholder="(00) 00000-0000"
+                                maxlength="15"
+                                inputmode="tel"
+                                autocomplete="tel"
+                                required>
+
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Endereço -->
+            <section class="form-section">
+
+                <div class="section-title">
+                    Endereço
+                </div>
+
+                <div class="form-grid">
+
+                    <!-- Endereço -->
+                    <div class="form-group full">
+
+                        <label for="enderecoAluno">
+                            Endereço
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                                type="text"
+                                id="enderecoAluno"
+                                th:field="*{enderecoAluno}"
+                                placeholder="Digite o endereço"
+                                required>
+
+                    </div>
+
+                    <!-- Bairro -->
+                    <div class="form-group">
+
+                        <label for="bairroAluno">
+                            Bairro
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                                type="text"
+                                id="bairroAluno"
+                                th:field="*{bairroAluno}"
+                                placeholder="Digite o bairro"
+                                required>
+
+                    </div>
+
+                    <!-- Cidade -->
+                    <div class="form-group">
+
+                        <label for="cidadeAluno">
+                            Cidade
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                                type="text"
+                                id="cidadeAluno"
+                                th:field="*{cidadeAluno}"
+                                placeholder="Digite a cidade"
+                                required>
+
+                    </div>
+
+                    <!-- Estado -->
+                    <div class="form-group">
+
+                        <label for="estadoAluno">
+                            Estado
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                                type="text"
+                                id="estadoAluno"
+                                th:field="*{estadoAluno}"
+                                placeholder="Ex.: SP"
+                                maxlength="2"
+                                required>
+
+                    </div>
+
+                    <!-- CEP -->
+                    <div class="form-group">
+
+                        <label for="cepAluno">
+                            CEP
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                                type="text"
+                                id="cepAluno"
+                                th:field="*{cepAluno}"
+                                placeholder="00000-000"
+                                maxlength="9"
+                                inputmode="numeric"
+                                autocomplete="postal-code"
+                                required>
+
+                    </div>
+
+                    <!-- Curso -->
+                    <div class="form-group">
+
+                        <label for="curso">
+                            Curso
+                            <span class="required">*</span>
+                        </label>
+
+                        <select
+                                id="curso"
+                                th:field="*{curso}"
+                                required>
+
+                            <option value="">
+                                Selecione um curso
+                            </option>
+
+                            <option
+                                    th:each="curso : ${cursos}"
+                                    th:value="${curso.idCurso}"
+                                    th:text="${curso.nomeCurso}">
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Foto do aluno -->
+            <section class="form-section">
+
+                <div class="section-title">
+                    Foto do aluno
+                </div>
+
+                <div class="photo-box">
+
+                    <div class="photo-content">
+                        <strong>Selecionar foto</strong>
+
+                        <small>
+                            Formatos aceitos: JPG, JPEG e PNG.
+                            Tamanho máximo recomendado: 2 MB.
+                        </small>
+                    </div>
+
+                    <!-- Upload -->
+                    <div class="file-upload">
+
+                        <input
+                                type="file"
+                                id="foto"
+                                name="foto"
+                                class="file-input"
+                                accept="image/jpeg,image/png">
+
+                        <label
+                                for="foto"
+                                class="file-label">
+                            Escolher imagem
+                        </label>
+
+                        <span
+                                class="file-name"
+                                id="file-name">
+                                Nenhum arquivo selecionado
+                            </span>
+
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Botões -->
+            <div class="form-actions">
+
+                <a
+                        th:href="@{/alunos/listar}"
+                        href="/alunos/listar"
+                        class="btn btn-back">
+                    Voltar à listagem
+                </a>
+
+                <button
+                        type="submit"
+                        class="btn btn-save">
+                    Salvar Aluno
+                </button>
+
+            </div>
+
+        </form>
+    </section>
+
+</main>
+
+<!-- Rodapé -->
+<footer class="rodape">
+
+        <span>
+            © 2026 NovoSiga. Todos os direitos reservados.
+        </span>
+
+    <span>
+            Gestão acadêmica com eficiência e inovação.
+        </span>
+
+</footer>
+
+<!-- JavaScript -->
+<script>
+    const formAluno = document.getElementById("formAluno");
+    const cpfInput = document.getElementById("cpfAluno");
+    const telefoneInput = document.getElementById("telefoneAluno");
+    const cepInput = document.getElementById("cepAluno");
+
+    const fotoInput = document.getElementById("foto");
+    const fileName = document.getElementById("file-name");
+
+    // Remove caracteres não numéricos
+    function somenteNumeros(valor) {
+        return valor.replace(/\D/g, "");
+    }
+
+    // Máscara de CPF
+    function mascaraCPF(valor) {
+        let cpf = somenteNumeros(valor).slice(0, 11);
+
+        cpf = cpf.replace(/^(\d{3})(\d)/, "$1.$2");
+        cpf = cpf.replace(
+            /^(\d{3})\.(\d{3})(\d)/,
+            "$1.$2.$3"
+        );
+        cpf = cpf.replace(
+            /(\d{3})(\d{1,2})$/,
+            "$1-$2"
+        );
+
+        return cpf;
+    }
+
+    // Máscara de telefone
+    function mascaraTelefone(valor) {
+        const telefone = somenteNumeros(valor).slice(0, 11);
+
+        if (telefone.length <= 2) {
+            return telefone.length
+                ? "(" + telefone
+                : "";
+        }
+
+        const ddd = telefone.slice(0, 2);
+        const numero = telefone.slice(2);
+
+        if (numero.length <= 4) {
+            return "(" + ddd + ") " + numero;
+        }
+
+        if (telefone.length <= 10) {
+            return "(" + ddd + ") "
+                + numero.slice(0, 4)
+                + "-"
+                + numero.slice(4);
+        }
+
+        return "(" + ddd + ") "
+            + numero.slice(0, 5)
+            + "-"
+            + numero.slice(5);
+    }
+
+    // Máscara de CEP
+    function mascaraCEP(valor) {
+        let cep = somenteNumeros(valor).slice(0, 8);
+
+        cep = cep.replace(
+            /^(\d{5})(\d)/,
+            "$1-$2"
+        );
+
+        return cep;
+    }
+
+    // Máscaras durante a digitação
+    cpfInput.addEventListener("input", function () {
+        this.value = mascaraCPF(this.value);
+    });
+
+    telefoneInput.addEventListener("input", function () {
+        this.value = mascaraTelefone(this.value);
+    });
+
+    cepInput.addEventListener("input", function () {
+        this.value = mascaraCEP(this.value);
+    });
+
+    // Formata dados existentes na edição
+    cpfInput.value = mascaraCPF(cpfInput.value);
+    telefoneInput.value = mascaraTelefone(telefoneInput.value);
+    cepInput.value = mascaraCEP(cepInput.value);
+
+    // Exibe o nome da foto
+    fotoInput.addEventListener("change", function () {
+        fileName.textContent = this.files.length > 0
+            ? this.files[0].name
+            : "Nenhum arquivo selecionado";
+    });
+
+    // Envia dados numéricos sem pontuação
+    formAluno.addEventListener("submit", function () {
+        cpfInput.value = somenteNumeros(cpfInput.value);
+        telefoneInput.value = somenteNumeros(telefoneInput.value);
+        cepInput.value = somenteNumeros(cepInput.value);
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>NovoSiga | Sistema Acadêmico</title>
+
+    <style>
+        :root {
+            --azul: #183153;
+            --azul-escuro: #101f35;
+            --azul-hover: #284a73;
+            --vermelho: #bc3444;
+            --cinza: #64748b;
+            --cinza-claro: #f2f4f7;
+            --branco: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--cinza-claro);
+            color: var(--azul-escuro);
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        /*CABEÇALHO*/
+        .cabecalho {
+            background: var(--azul);
+            padding: 20px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px solid var(--vermelho);
+        }
+
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .marca-icone {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            background: var(--azul-hover);
+            color: var(--branco);
+            border-radius: 9px;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .marca strong {
+            display: block;
+            font-size: 23px;
+            font-weight: 700;
+            color: var(--branco);
+        }
+
+        .marca small {
+            display: block;
+            margin-top: 3px;
+            color: var(--branco);
+            font-size: 11px;
+        }
+
+        .cabecalho-info {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--branco);
+        }
+
+        /*CONTEÚDO PRINCIPAL*/
+        .conteudo-principal {
+            width: min(1160px, 90%);
+            margin: auto;
+            padding: 70px 0;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            gap: 90px;
+        }
+
+        /*APRESENTAÇÃO DO SISTEMA*/
+        .etiqueta {
+            display: inline-block;
+            color: var(--vermelho);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 22px;
+        }
+
+        .apresentacao h1 {
+            font-size: clamp(36px, 4vw, 54px);
+            line-height: 1.14;
+            letter-spacing: -1.5px;
+            margin: 0 0 25px;
+            color: var(--azul);
+        }
+
+        .apresentacao h1 span {
+            color: var(--vermelho);
+        }
+
+        .descricao {
+            color: #56657a;
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        .linha-destaque {
+            width: 55px;
+            height: 4px;
+            background: var(--vermelho);
+            margin: 30px 0 20px;
+        }
+
+        .mensagem-institucional {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--cinza);
+            max-width: 390px;
+        }
+
+        /*PAINEL DE ACESSO*/
+        .painel-acesso {
+            background: var(--branco);
+            padding: 43px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            box-shadow:
+                    0 18px 50px rgba(16, 31, 53, 0.09);
+        }
+
+        .painel-topo {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: var(--vermelho);
+            margin-bottom: 22px;
+        }
+
+        .indicador {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--vermelho);
+        }
+
+        .painel-acesso h2 {
+            font-size: 25px;
+            font-weight: 700;
+            margin: 0 0 12px;
+            color: var(--azul);
+        }
+
+        .painel-acesso h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--azul);
+            margin: 0 0 9px;
+        }
+
+        .painel-descricao,
+        .texto-cadastro {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--cinza);
+            margin-bottom: 24px;
+        }
+
+        .painel-acesso form {
+            margin: 0;
+            padding: 0;
+        }
+
+        /*BOTÕES*/
+        .botao {
+            width: 100%;
+            min-height: 49px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 19px;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            background-image: none;
+            transition:
+                    background-color 0.2s ease,
+                    border-color 0.2s ease;
+        }
+
+        .botao-primario,
+        .botao-secundario {
+            background: var(--azul);
+            background-image: none;
+            color: var(--branco);
+            border: 1px solid var(--azul);
+            box-shadow: none;
+        }
+
+        .botao-primario:hover,
+        .botao-secundario:hover {
+            background: var(--azul-hover);
+            background-image: none;
+            border-color: var(--azul-hover);
+        }
+
+        .botao:focus-visible {
+            outline: 3px solid var(--vermelho);
+            outline-offset: 3px;
+        }
+
+        /*SEPARADOR*/
+        .separador {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #94a3b8;
+            font-size: 11px;
+            margin: 27px 0;
+        }
+
+        .separador::before,
+        .separador::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: #e2e8f0;
+        }
+
+        /*NOTA INSTITUCIONAL*/
+        .nota-seguranca {
+            margin: 26px 0 0;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        /*RODAPÉ*/
+        .rodape {
+            padding: 20px 7%;
+            border-top: 1px solid #e2e8f0;
+            background: var(--branco);
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            color: #7b8798;
+            font-size: 12px;
+        }
+
+        /*RESPONSIVIDADE*/
+        @media (max-width: 850px) {
+
+            .conteudo-principal {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 45px 0;
+            }
+
+            .painel-acesso {
+                padding: 30px;
+            }
+
+            .cabecalho-info {
+                display: none;
+            }
+
+            .rodape {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .cabecalho {
+                padding: 17px 5%;
+            }
+
+            .conteudo-principal {
+                width: 90%;
+                padding: 35px 0;
+            }
+
+            .apresentacao h1 {
+                font-size: 34px;
+            }
+
+            .painel-acesso {
+                padding: 25px 20px;
+            }
+
+            .painel-acesso h2 {
+                font-size: 22px;
+            }
+
+            .botao {
+                min-height: 48px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- CABEÇALHO INSTITUCIONAL -->
+
+<header class="cabecalho">
+
+    <div class="marca">
+
+        <span class="marca-icone">N</span>
+
+        <div>
+            <strong>NovoSiga</strong>
+            <small>Sistema de Gestão Acadêmica</small>
+        </div>
+
+    </div>
+
+    <span class="cabecalho-info">
+            Portal Institucional
+        </span>
+
+</header>
+
+<!-- CONTEÚDO PRINCIPAL -->
+
+<main class="conteudo-principal">
+
+    <!-- APRESENTAÇÃO -->
+
+    <section class="apresentacao">
+
+            <span class="etiqueta">
+                PLATAFORMA ACADÊMICA
+            </span>
+
+        <h1>
+            Sua jornada acadêmica
+            começa <span>aqui.</span>
+        </h1>
+
+        <p class="descricao">
+            Bem-vindo ao NovoSiga, uma plataforma
+            desenvolvida para simplificar a gestão
+            acadêmica e proporcionar uma experiência
+            organizada, moderna e eficiente.
+        </p>
+
+        <div class="linha-destaque"></div>
+
+        <p class="mensagem-institucional">
+            Tecnologia, organização e conhecimento
+            conectados para transformar a experiência
+            acadêmica.
+        </p>
+
+    </section>
+
+    <!-- PAINEL DE ACESSO -->
+
+    <section class="painel-acesso">
+
+        <div class="painel-topo">
+            <span class="indicador"></span>
+            PORTAL DE ACESSO
+        </div>
+
+        <h2>Bem-vindo ao NovoSiga</h2>
+
+        <p class="painel-descricao">
+            Acesse sua conta para utilizar os recursos
+            disponíveis na plataforma acadêmica.
+        </p>
+
+        <!-- ACESSAR SISTEMA -->
+
+        <form action="/login" method="get">
+
+            <button type="submit"
+                    class="botao botao-primario">
+                Acessar o Sistema
+            </button>
+
+        </form>
+
+        <!-- SEPARADOR -->
+
+        <div class="separador">
+            <span>OU</span>
+        </div>
+
+        <!-- CADASTRO -->
+
+        <h3>Primeiro acesso?</h3>
+
+        <p class="texto-cadastro">
+            Ainda não possui uma conta?
+            Realize seu cadastro e comece a
+            utilizar o NovoSiga.
+        </p>
+
+        <form action="/usuarios/criar" method="get">
+
+            <button type="submit"
+                    class="botao botao-secundario">
+                Criar minha conta
+            </button>
+
+        </form>
+
+        <p class="nota-seguranca">
+            Ambiente institucional de acesso.
+        </p>
+
+    </section>
+
+</main>
+
+<!-- RODAPÉ -->
+
+<footer class="rodape">
+
+        <span>
+            © 2026 NovoSiga. Todos os direitos reservados.
+        </span>
+
+    <span>
+            Gestão acadêmica com eficiência e inovação.
+        </span>
+
+</footer>
+
+</body>
+</html>

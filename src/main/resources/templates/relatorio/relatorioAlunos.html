@@ -1,0 +1,599 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Relatório de Alunos | NovoSiga</title>
+
+    <style>
+        :root {
+            --azul: #183153;
+            --azul-escuro: #101f35;
+            --azul-hover: #284a73;
+            --vermelho: #bc3444;
+            --cinza: #64748b;
+            --fundo: #f2f4f7;
+            --branco: #ffffff;
+            --borda: #e2e8f0;
+        }
+
+        /* Estilos gerais */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--fundo);
+            color: var(--azul-escuro);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Cabeçalho */
+
+        .cabecalho {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 7%;
+            background: var(--azul);
+            border-bottom: 3px solid var(--vermelho);
+        }
+
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .marca-icone {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--azul-hover);
+            color: var(--branco);
+            border-radius: 8px;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .marca strong {
+            display: block;
+            color: var(--branco);
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .marca small {
+            display: block;
+            margin-top: 3px;
+            color: #d5dfeb;
+            font-size: 11px;
+        }
+
+        .cabecalho-info {
+            color: #e2e8f0;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Conteúdo principal */
+
+        .conteudo-principal {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 45px 25px 65px;
+            flex: 1;
+        }
+
+        /* Título */
+
+        .page-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+
+        .etiqueta {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 15px;
+            color: var(--vermelho);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+        }
+
+        .indicador {
+            width: 8px;
+            height: 8px;
+            background: var(--vermelho);
+            border-radius: 50%;
+        }
+
+        .page-heading h1 {
+            margin-bottom: 10px;
+            color: var(--azul);
+            font-size: 31px;
+            font-weight: 700;
+        }
+
+        .page-heading p {
+            color: var(--cinza);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Botões */
+
+        .heading-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 45px;
+            padding: 12px 23px;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background-color 0.2s ease,
+            border-color 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--azul);
+            color: var(--branco);
+            border: 1px solid var(--azul);
+        }
+
+        .btn-primary:hover {
+            background: var(--azul-hover);
+            border-color: var(--azul-hover);
+        }
+
+        .btn-secondary {
+            background: var(--branco);
+            color: var(--azul);
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-secondary:hover {
+            background: #edf2f8;
+            border-color: #b8c5d6;
+        }
+
+        .btn:focus-visible {
+            outline: 3px solid var(--vermelho);
+            outline-offset: 3px;
+        }
+
+        /* Card da tabela */
+
+        .table-card {
+            background: var(--branco);
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 28px rgba(16, 31, 53, 0.05);
+        }
+
+        /* Cabeçalho da tabela */
+
+        .table-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 25px 28px;
+            border-bottom: 1px solid var(--borda);
+        }
+
+        .table-title strong {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--azul);
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .table-title span {
+            display: block;
+            color: var(--cinza);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .record-count {
+            padding: 9px 14px;
+            background: #edf2f8;
+            color: var(--azul);
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* Tabela */
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f8fafc;
+        }
+
+        th {
+            padding: 17px 24px;
+            color: #475569;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            text-align: left;
+            border-bottom: 1px solid var(--borda);
+        }
+
+        td {
+            padding: 19px 24px;
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.6;
+            border-bottom: 1px solid #edf1f5;
+        }
+
+        tbody tr {
+            transition: background-color 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Dados dos alunos */
+
+        .cell-strong {
+            color: var(--azul);
+            font-weight: 700;
+        }
+
+        .contact-data {
+            color: #475569;
+            font-weight: 500;
+        }
+
+        /* Lista vazia */
+
+        .empty-state {
+            padding: 55px 20px;
+            color: var(--cinza);
+            font-size: 14px;
+            text-align: center;
+        }
+
+        /* Rodapé da tabela */
+
+        .table-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 16px 28px;
+            background: #fafbfc;
+            border-top: 1px solid var(--borda);
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        /* Navegação inferior */
+
+        .bottom-actions {
+            display: flex;
+            justify-content: flex-start;
+            margin-top: 25px;
+        }
+
+        /* Rodapé */
+
+        .rodape {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 20px 7%;
+            background: var(--branco);
+            border-top: 1px solid var(--borda);
+            color: #7b8798;
+            font-size: 12px;
+        }
+
+        /* Responsividade */
+
+        @media (max-width: 700px) {
+
+            .cabecalho {
+                padding: 17px 5%;
+            }
+
+            .cabecalho-info {
+                display: none;
+            }
+
+            .conteudo-principal {
+                padding: 35px 16px 50px;
+            }
+
+            .page-heading {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .page-heading h1 {
+                font-size: 26px;
+            }
+
+            .heading-actions {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .heading-actions .btn {
+                width: 100%;
+            }
+
+            .table-toolbar {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px;
+            }
+
+            th,
+            td {
+                padding: 15px;
+            }
+
+            .table-footer {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 16px 20px;
+            }
+
+            .bottom-actions .btn {
+                width: 100%;
+            }
+
+            .rodape {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+<script th:src="@{/js/findability.js}" defer></script>
+</head>
+
+<body>
+
+<!-- Cabeçalho -->
+<header class="cabecalho">
+
+    <div class="marca">
+
+        <span class="marca-icone">N</span>
+
+        <div>
+            <strong>NovoSiga</strong>
+            <small>Sistema de Gestão Acadêmica</small>
+        </div>
+
+    </div>
+
+    <span class="cabecalho-info">
+            Portal Institucional
+        </span>
+
+</header>
+
+<!-- Conteúdo principal -->
+<main class="conteudo-principal">
+
+    <!-- Título -->
+    <section class="page-heading">
+
+        <div>
+
+            <div class="etiqueta">
+                <span class="indicador"></span>
+                RELATÓRIOS ACADÊMICOS
+            </div>
+
+            <h1>Relatório de Alunos</h1>
+
+            <p>
+                Visualize os dados de contato dos alunos
+                ou gere uma versão em PDF.
+            </p>
+
+        </div>
+
+        <!-- Botões -->
+        <div class="heading-actions">
+
+            <a
+                    th:href="@{/home}"
+                    href="/home"
+                    class="btn btn-secondary">
+                Início
+            </a>
+
+            <a
+                    th:href="@{/relatorios/alunos/pdf}"
+                    href="/relatorios/alunos/pdf"
+                    target="_blank"
+                    rel="noopener"
+                    class="btn btn-primary">
+                Gerar PDF
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Card da tabela -->
+    <section class="table-card">
+
+        <!-- Cabeçalho do card -->
+        <div class="table-toolbar">
+
+            <div class="table-title">
+
+                <strong>Alunos e contatos</strong>
+
+                <span>
+                        Informações cadastradas no sistema
+                    </span>
+
+            </div>
+
+            <span
+                    class="record-count"
+                    th:text="|${#lists.size(alunos)} aluno(s)|">
+                    0 aluno(s)
+                </span>
+
+        </div>
+
+        <!-- Tabela -->
+        <div class="table-responsive">
+
+            <table>
+
+                <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>CPF</th>
+                    <th>Telefone</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <!-- Nenhum aluno -->
+                <tr th:if="${#lists.isEmpty(alunos)}">
+
+                    <td colspan="3" class="empty-state">
+                        Nenhum aluno encontrado.
+                    </td>
+
+                </tr>
+
+                <!-- Alunos cadastrados -->
+                <tr th:each="aluno : ${alunos}">
+
+                    <td
+                            class="cell-strong"
+                            th:text="${aluno.nomeAluno}">
+                        Nome do aluno
+                    </td>
+
+                    <td
+                            class="contact-data"
+                            th:text="${aluno.cpfAluno}">
+                        CPF
+                    </td>
+
+                    <td
+                            class="contact-data"
+                            th:text="${aluno.telefoneAluno}">
+                        Telefone
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Rodapé da tabela -->
+        <div class="table-footer">
+
+                <span>
+                    Relatório de dados cadastrais
+                </span>
+
+            <span>NovoSiga</span>
+
+        </div>
+
+    </section>
+
+    <!-- Voltar -->
+    <div class="bottom-actions">
+
+        <a
+                th:href="@{/home}"
+                href="/home"
+                class="btn btn-secondary">
+            Voltar à Home
+        </a>
+
+    </div>
+
+</main>
+
+<!-- Rodapé -->
+<footer class="rodape">
+
+        <span>
+            © 2026 NovoSiga. Todos os direitos reservados.
+        </span>
+
+    <span>
+            Gestão acadêmica com eficiência e inovação.
+        </span>
+
+</footer>
+
+</body>
+</html>

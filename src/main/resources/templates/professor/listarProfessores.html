@@ -1,0 +1,751 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Listagem de Professores | NovoSiga</title>
+
+    <style>
+        :root {
+            --azul: #183153;
+            --azul-escuro: #101f35;
+            --azul-hover: #284a73;
+            --vermelho: #bc3444;
+            --cinza: #64748b;
+            --fundo: #f2f4f7;
+            --branco: #ffffff;
+            --borda: #e2e8f0;
+        }
+
+        /* Estilos gerais */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--fundo);
+            color: var(--azul-escuro);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Cabeçalho */
+
+        .cabecalho {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 20px 7%;
+
+            background: var(--azul);
+            border-bottom: 3px solid var(--vermelho);
+        }
+
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .marca-icone {
+            width: 44px;
+            height: 44px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: var(--azul-hover);
+            color: var(--branco);
+
+            border-radius: 8px;
+
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .marca strong {
+            display: block;
+
+            color: var(--branco);
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .marca small {
+            display: block;
+            margin-top: 3px;
+
+            color: #d5dfeb;
+            font-size: 11px;
+        }
+
+        .cabecalho-info {
+            color: #e2e8f0;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Conteúdo principal */
+
+        .conteudo-principal {
+            width: 100%;
+            max-width: 1450px;
+
+            margin: 0 auto;
+            padding: 45px 25px 65px;
+
+            flex: 1;
+        }
+
+        /* Título da página */
+
+        .list-page-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px;
+
+            margin-bottom: 28px;
+        }
+
+        .etiqueta {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+
+            margin-bottom: 15px;
+
+            color: var(--vermelho);
+
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+        }
+
+        .indicador {
+            width: 8px;
+            height: 8px;
+
+            background: var(--vermelho);
+            border-radius: 50%;
+        }
+
+        .titulo-pagina h1 {
+            margin-bottom: 10px;
+
+            color: var(--azul);
+            font-size: 31px;
+            font-weight: 700;
+        }
+
+        .titulo-pagina p {
+            color: var(--cinza);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Botões */
+
+        .btn {
+            min-height: 45px;
+            padding: 12px 23px;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 7px;
+
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+
+            cursor: pointer;
+
+            transition:
+                    background-color 0.2s ease,
+                    border-color 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--azul);
+            color: var(--branco);
+
+            border: 1px solid var(--azul);
+        }
+
+        .btn-primary:hover {
+            background: var(--azul-hover);
+            border-color: var(--azul-hover);
+        }
+
+        .btn-secondary {
+            background: var(--branco);
+            color: var(--azul);
+
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-secondary:hover {
+            background: #edf2f8;
+            border-color: #b8c5d6;
+        }
+
+        .btn:focus-visible,
+        .btn-action:focus-visible {
+            outline: 3px solid var(--vermelho);
+            outline-offset: 3px;
+        }
+
+        /* Card da tabela */
+
+        .list-table-card {
+            background: var(--branco);
+
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+
+            overflow: hidden;
+
+            box-shadow:
+                    0 8px 28px rgba(16, 31, 53, 0.05);
+        }
+
+        /* Cabeçalho da tabela */
+
+        .list-table-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+
+            padding: 25px 28px;
+
+            border-bottom: 1px solid var(--borda);
+        }
+
+        .list-table-title h2 {
+            margin-bottom: 7px;
+
+            color: var(--azul);
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .list-table-title p {
+            color: var(--cinza);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .list-total {
+            padding: 9px 14px;
+
+            background: #edf2f8;
+            color: var(--azul);
+
+            border-radius: 6px;
+
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* Tabela */
+
+        .list-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .professors-table {
+            width: 100%;
+            min-width: 1050px;
+
+            border-collapse: collapse;
+        }
+
+        .professors-table thead {
+            background: #f8fafc;
+        }
+
+        .professors-table th {
+            padding: 16px 18px;
+
+            color: #475569;
+
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            text-align: left;
+            white-space: nowrap;
+
+            border-bottom: 1px solid var(--borda);
+        }
+
+        .professors-table td {
+            padding: 17px 18px;
+
+            color: #475569;
+
+            font-size: 13px;
+            line-height: 1.5;
+            vertical-align: middle;
+
+            border-bottom: 1px solid #edf1f5;
+        }
+
+        .professors-table tbody tr {
+            transition: background-color 0.2s ease;
+        }
+
+        .professors-table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .professors-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Dados dos professores */
+
+        .professor-name {
+            color: var(--azul);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .professor-cpf,
+        .professor-rg,
+        .professor-phone {
+            white-space: nowrap;
+        }
+
+        .professor-address {
+            display: inline-block;
+            min-width: 150px;
+            max-width: 250px;
+
+            overflow-wrap: anywhere;
+        }
+
+        .professor-degree {
+            color: #334155;
+            font-weight: 500;
+        }
+
+        /* Ações da tabela */
+
+        .list-row-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-action {
+            min-height: 35px;
+            padding: 8px 13px;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 6px;
+
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-edit {
+            background: #edf2f8;
+            color: var(--azul);
+        }
+
+        .btn-edit:hover {
+            background: #dfe8f3;
+        }
+
+        .btn-delete {
+            background: #fff0f1;
+            color: var(--vermelho);
+        }
+
+        .btn-delete:hover {
+            background: #fce1e5;
+        }
+
+        /* Lista vazia */
+
+        .list-empty {
+            padding: 65px 20px !important;
+            text-align: center;
+        }
+
+        .list-empty strong {
+            display: block;
+            margin-bottom: 9px;
+
+            color: var(--azul);
+            font-size: 16px;
+        }
+
+        .list-empty span {
+            display: block;
+
+            color: var(--cinza);
+            font-size: 13px;
+        }
+
+        /* Rodapé da tabela */
+
+        .list-table-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+
+            padding: 16px 28px;
+
+            background: #fafbfc;
+            border-top: 1px solid var(--borda);
+
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        /* Navegação inferior */
+
+        .bottom-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+
+            margin-top: 25px;
+        }
+
+        /* Rodapé */
+
+        .rodape {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+
+            padding: 20px 7%;
+
+            background: var(--branco);
+            border-top: 1px solid var(--borda);
+
+            color: #7b8798;
+            font-size: 12px;
+        }
+
+        /* Responsividade */
+
+        @media (max-width: 850px) {
+
+            .list-page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .list-page-header .btn {
+                width: 100%;
+            }
+
+            .list-table-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .cabecalho {
+                padding: 17px 5%;
+            }
+
+            .cabecalho-info {
+                display: none;
+            }
+
+            .conteudo-principal {
+                padding: 35px 16px 50px;
+            }
+
+            .titulo-pagina h1 {
+                font-size: 26px;
+            }
+
+            .list-table-header {
+                padding: 20px;
+            }
+
+            .list-table-footer {
+                padding: 16px 20px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .bottom-actions .btn {
+                width: 100%;
+            }
+
+            .rodape {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+    <script th:src="@{/js/findability.js}" defer></script>
+</head>
+
+<body>
+
+<!-- Cabeçalho -->
+<header class="cabecalho">
+
+    <div class="marca">
+        <span class="marca-icone">N</span>
+
+        <div>
+            <strong>NovoSiga</strong>
+            <small>Sistema de Gestão Acadêmica</small>
+        </div>
+    </div>
+
+    <span class="cabecalho-info" th:if="${nomeUsuarioLogado != null}">
+        Olá, <strong th:text="${nomeUsuarioLogado}">Usuário</strong>
+    </span>
+
+</header>
+
+<!-- Conteúdo -->
+<main class="conteudo-principal">
+
+    <!-- Título e botão Novo Professor -->
+    <section class="list-page-header">
+
+        <div class="titulo-pagina">
+
+            <div class="etiqueta">
+                <span class="indicador"></span>
+                GESTÃO ACADÊMICA
+            </div>
+
+            <h1>Listagem de Professores</h1>
+
+            <p>
+                Consulte e gerencie os professores
+                cadastrados no sistema.
+            </p>
+
+        </div>
+
+        <a
+                th:href="@{/professores/criar}"
+                href="/professores/criar"
+                class="btn btn-primary">
+            Novo Professor
+        </a>
+
+    </section>
+
+    <!-- Card da tabela -->
+    <section class="list-table-card">
+
+        <div class="list-table-header">
+
+            <div class="list-table-title">
+                <h2>Professores cadastrados</h2>
+
+                <p>
+                    Relação de professores registrados
+                    na instituição.
+                </p>
+            </div>
+
+            <span
+                    class="list-total"
+                    th:text="|${#lists.size(professores)} professor(es)|">
+                    Total de professores
+                </span>
+
+        </div>
+
+        <!-- Tabela -->
+        <div class="list-table-wrapper">
+
+            <table class="professors-table">
+
+                <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>CPF</th>
+                    <th>RG</th>
+                    <th>Telefone</th>
+                    <th>Endereço</th>
+                    <th>Graduação</th>
+                    <th>Ações</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <!-- Professores cadastrados -->
+                <tr th:each="professor : ${professores}">
+
+                    <td>
+                                <span
+                                        class="professor-name"
+                                        th:text="${professor.nomeProfessor}">
+                                </span>
+                    </td>
+
+                    <td>
+                                <span
+                                        class="professor-cpf"
+                                        th:text="${professor.cpfProfessor}">
+                                </span>
+                    </td>
+
+                    <td>
+                                <span
+                                        class="professor-rg"
+                                        th:text="${professor.rgProfessor}">
+                                </span>
+                    </td>
+
+                    <td>
+                                <span
+                                        class="professor-phone"
+                                        th:text="${professor.telefoneProfessor}">
+                                </span>
+                    </td>
+
+                    <td>
+                                <span
+                                        class="professor-address"
+                                        th:text="${professor.enderecoProfessor}">
+                                </span>
+                    </td>
+
+                    <td>
+                                <span
+                                        class="professor-degree"
+                                        th:text="${professor.graduacaoProfessor}">
+                                </span>
+                    </td>
+
+                    <!-- Ações -->
+                    <td>
+
+                        <div class="list-row-actions">
+
+                            <a
+                                    th:href="@{/professores/editar/{id}(id=${professor.idProfessor})}"
+                                    class="btn-action btn-edit">
+                                Editar
+                            </a>
+
+                            <a
+                                    th:href="@{/professores/excluir/{id}(id=${professor.idProfessor})}"
+                                    class="btn-action btn-delete"
+                                    onclick="return confirm('Deseja realmente excluir este professor?');">
+                                Excluir
+                            </a>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                <!-- Lista vazia -->
+                <tr th:if="${#lists.isEmpty(professores)}">
+
+                    <td colspan="7" class="list-empty">
+
+                        <strong>
+                            Nenhum professor cadastrado
+                        </strong>
+
+                        <span>
+                                    Cadastre um novo professor para
+                                    visualizar seus dados aqui.
+                                </span>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Rodapé da tabela -->
+        <div class="list-table-footer">
+
+                <span>
+                    Sistema de Gestão Acadêmica
+                </span>
+
+            <span>NovoSiga</span>
+
+        </div>
+
+    </section>
+
+    <!-- Botão Voltar -->
+    <div class="bottom-actions">
+
+        <a
+                th:href="@{/home}"
+                href="/home"
+                class="btn btn-secondary">
+            Voltar à Home
+        </a>
+
+    </div>
+
+</main>
+
+<!-- Rodapé -->
+<footer class="rodape">
+
+        <span>
+            © 2026 NovoSiga. Todos os direitos reservados.
+        </span>
+
+    <span>
+            Gestão acadêmica com eficiência e inovação.
+        </span>
+
+</footer>
+
+<div th:if="${mensagem != null}" hidden th:attr="data-app-message=${mensagem},data-app-type=${tipoMensagem}"></div>
+</body>
+</html>

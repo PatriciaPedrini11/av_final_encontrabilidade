@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedidos Realizados | NovoSiga</title>
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --azul: #183153;
+            --azul-escuro: #101f35;
+            --azul-hover: #284a73;
+            --vermelho: #bc3444;
+            --cinza: #64748b;
+            --fundo: #f2f4f7;
+            --branco: #fff;
+            --borda: #e2e8f0;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--fundo);
+            color: var(--azul-escuro);
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+        .cabecalho {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 7%;
+            background: var(--azul);
+            border-bottom: 3px solid var(--vermelho);
+        }
+        .marca { display: flex; align-items: center; gap: 13px; }
+        .marca-icone {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 9px;
+            background: var(--azul-hover);
+            color: var(--branco);
+            font-size: 25px;
+            font-weight: 800;
+        }
+        .marca strong { display: block; color: var(--branco); font-size: 23px; }
+        .marca small { display: block; margin-top: 3px; color: #d5dfeb; font-size: 11px; }
+        .cabecalho-info { color: var(--branco); font-size: 13px; }
+        main {
+            width: min(1120px, 92%);
+            margin: 0 auto;
+            padding: 45px 0 65px;
+            flex: 1;
+        }
+        .page-title { margin-bottom: 28px; }
+        .page-title span {
+            color: var(--vermelho);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+        }
+        .page-title h2 { margin: 12px 0 8px; color: var(--azul); font-size: 31px; }
+        .page-title p { margin: 0; color: var(--cinza); line-height: 1.6; }
+        .table-card {
+            overflow-x: auto;
+            background: var(--branco);
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+            box-shadow: 0 8px 28px rgba(16, 31, 53, .05);
+        }
+        table { width: 100%; min-width: 760px; border-collapse: collapse; }
+        th {
+            padding: 16px;
+            background: #f8fafc;
+            color: #475569;
+            border-bottom: 1px solid var(--borda);
+            font-size: 11px;
+            text-align: left;
+            text-transform: uppercase;
+        }
+        td { padding: 16px; border-bottom: 1px solid #edf1f5; color: #475569; font-size: 13px; }
+        tbody tr:last-child td { border-bottom: 0; }
+        tbody tr:hover { background: #f8fafc; }
+        .valor { color: var(--azul); font-weight: 700; }
+        .btn-delete {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 13px;
+            border-radius: 6px;
+            background: #fff0f1;
+            color: var(--vermelho);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .btn-delete:hover { background: #fce1e5; }
+        .empty-row td { padding: 40px; color: var(--cinza); text-align: center; }
+        .actions { margin-top: 22px; }
+        .btn-back {
+            display: inline-block;
+            padding: 11px 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: var(--branco);
+            color: var(--azul);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .rodape {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 20px 7%;
+            background: var(--branco);
+            border-top: 1px solid var(--borda);
+            color: #7b8798;
+            font-size: 12px;
+        }
+        @media (max-width: 650px) {
+            .cabecalho-info { display: none; }
+            .rodape { flex-direction: column; text-align: center; }
+        }
+    </style>
+    <script th:src="@{/js/findability.js}" defer></script>
+</head>
+<body>
+<header class="cabecalho">
+    <div class="marca">
+        <span class="marca-icone">N</span>
+        <div>
+            <strong>NovoSiga</strong>
+            <small>Sistema de Gestão Acadêmica</small>
+        </div>
+    </div>
+    <span class="cabecalho-info" th:if="${nomeUsuarioLogado != null}">
+        Olá, <strong th:text="${nomeUsuarioLogado}">Usuário</strong>
+    </span>
+</header>
+
+<main>
+    <section class="page-title">
+        <span>GESTÃO ADMINISTRATIVA</span>
+        <h2>Pedidos Realizados</h2>
+        <p>Consulte os pedidos finalizados e exclua os registros quando necessário.</p>
+    </section>
+
+    <section class="table-card">
+        <table>
+            <thead>
+            <tr>
+                <th>Código</th>
+                <th>Data</th>
+                <th>Aluno</th>
+                <th>Total</th>
+                <th>Ação</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="pedido : ${pedidos}">
+                <td th:text="${pedido.idPedido}">1</td>
+                <td th:text="${#temporals.format(pedido.dataPedido, 'dd/MM/yyyy')}">28/11/2026</td>
+                <td th:text="${pedido.aluno != null ? pedido.aluno.nomeAluno : 'Aluno não informado'}">Aluno</td>
+                <td class="valor"
+                    th:text="${#numbers.formatCurrency(pedido.totalPedido)}">R$ 0,00</td>
+                <td>
+                    <a class="btn-delete"
+                       th:href="@{/pedidos/excluir/{id}(id=${pedido.idPedido})}"
+                       onclick="return confirm('Deseja realmente excluir este pedido?');">
+                        <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                        Excluir
+                    </a>
+                </td>
+            </tr>
+            <tr class="empty-row" th:if="${#lists.isEmpty(pedidos)}">
+                <td colspan="5">Nenhum pedido foi encontrado.</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <div class="actions">
+        <a class="btn-back" th:href="@{/home}">Voltar à página inicial</a>
+    </div>
+</main>
+
+<footer class="rodape">
+    <span>© 2026 NovoSiga. Todos os direitos reservados.</span>
+    <span>Gestão acadêmica com eficiência e inovação.</span>
+</footer>
+
+<div th:if="${mensagem != null}"
+     hidden
+     th:attr="data-app-message=${mensagem},data-app-type=${tipoMensagem}"></div>
+</body>
+</html>
